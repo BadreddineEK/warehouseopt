@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarehouseOpt — Gestion d'Entrepôt V1</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">🏭</span>
+      <span class="brand-name">WarehouseOpt</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="floorplan">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Plan Entrepôt</span>
+      </a>
+      <a href="#" class="nav-item" data-page="palettes">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">Palettes & Stocks</span>
+      </a>
+      <a href="#" class="nav-item" data-page="seasonality">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Saisonnalité</span>
+      </a>
+      <a href="#" class="nav-item" data-page="optimization">
+        <span class="nav-icon">🤖</span>
+        <span class="nav-label">Optimisation IA</span>
+      </a>
+      <a href="#" class="nav-item" data-page="alerts">
+        <span class="nav-icon">🔔</span>
+        <span class="nav-label">Alertes</span>
+        <span class="badge" id="alert-badge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-page="config">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Configuration</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="current-season-label">Saison: —</span>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+    <!-- Header -->
+    <header class="topbar">
+      <button class="topbar-menu-btn" id="menu-toggle">☰</button>
+      <h1 class="topbar-title" id="page-title">Dashboard</h1>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btn-refresh">🔄 Actualiser</button>
+        <span class="topbar-date" id="topbar-date"></span>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-container" id="page-content">
+      <!-- Dynamically rendered by JS -->
+    </div>
+  </main>
+
+  <!-- MODAL OVERLAY -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="data/db.js"></script>
+  <script src="js/modules/utils.js"></script>
+  <script src="js/modules/charts.js"></script>
+  <script src="js/modules/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
